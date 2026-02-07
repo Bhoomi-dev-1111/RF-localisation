@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RF-Only Survivor Localisation System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <div class="nav">
+        <div class="nav-left">
+            <span class="brand-logo">☕</span>
+            <span class="brand-name">Coffee Coders</span>
+        </div>
+        <div class="nav-right">
+            <a href="#about">About</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#tech-stack">Tech stack</a>
+            <a href="#disaster">Disaster tips</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <main class="hero">
+        <div class="hero-text">
+            <h1>RF-Only Survivor Localisation System</h1>
+            <p class="subtitle">
+                A climate-resilient, infrastructure-independent decision-support system that
+                uses Wi‑Fi RSSI trends and AI-based prioritisation to guide rescuers when GPS
+                and communication networks fail.
+            </p>
+
+            <div class="hero-tags">
+                <span>Disaster Response</span>
+                <span>RSSI Analytics</span>
+                <span>Machine Learning</span>
+                <span>OpenStreetMap</span>
+            </div>
+
+            <div class="hero-actions">
+                <a class="primary-btn" href="priority_map.html" target="_blank">
+                    View Rescue Priority Map
+                </a>
+                <a class="ghost-btn" href="#about">
+                    Learn more
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <h2>Live Risk Snapshot</h2>
+            <p class="card-text">
+                Each dot on the map represents an RSSI reading turned into a rescue priority
+                zone using dynamic bucketing of signal strength.
+            </p>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color high"></span>
+                    <span>High risk – strongest RSSI cluster</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color medium"></span>
+                    <span>Medium risk – moderate RSSI</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color low"></span>
+                    <span>Low risk – weak, sparse RSSI</span>
+                </div>
+            </div>
+
+            <div class="meta">
+                <span>Source: Live RSSI logs (netsh)</span>
+                <span>Location: Customizable base coordinates</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2>Why this system?</h2>
+        <p>
+            During climate-driven disasters, GPS and communication infrastructure often
+            collapse, leaving rescuers with no reliable navigation or survivor hints.
+            Our system converts simple RSSI readings into actionable rescue priority zones
+            so teams know where to search first.
+        </p>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-grid">
+        <div>
+            <h3>1. Capture RSSI readings</h3>
+            <p>
+                Backend scripts read RSSI values using <code>netsh wlan show interfaces</code>
+                at fixed intervals and log them to <code>rssi_log.txt</code>.
+            </p>
+        </div>
+        <div>
+            <h3>2. Classify risk levels</h3>
+            <p>
+                A Python pipeline sorts RSSI values and splits them into low, medium, and high
+                risk buckets using quantile-based thresholds.
+            </p>
+        </div>
+        <div>
+            <h3>3. Generate rescue map</h3>
+            <p>
+                With Folium and OpenStreetMap tiles, each RSSI sample is rendered as a colour‑coded
+                marker around a base coordinate to highlight high‑priority search zones.
+            </p>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="tech-stack" class="section">
+        <h2>Tech stack</h2>
+        <div class="chips">
+            <span>Python · Folium</span>
+            <span>RSSI · netsh</span>
+            <span>HTML · CSS</span>
+            <span>OpenStreetMap</span>
+        </div>
+    </section>
+
+    <!-- Disaster Tips -->
+    <section id="disaster" class="disaster-section">
+        <h2 class="disaster-title">Disaster Do’s & Don’ts</h2>
+        <p class="disaster-subtitle">
+            Critical survival actions during major disasters.
+        </p>
+
+        <div class="disaster-grid">
+
+            <!-- FLOOD -->
+            <div class="disaster-card">
+                <img src="./flood.jpg" id="flood-img" alt="Flood disaster illustration">
+                <h3>Flood</h3>
+
+                <div class="dos">
+                    <h4>✔ Do’s</h4>
+                    <ul>
+                        <li>Move to higher ground</li>
+                        <li>Turn off electricity and gas</li>
+                        <li>Listen to official alerts</li>
+                    </ul>
+                </div>
+
+                <div class="donts">
+                    <h4>✖ Don’ts</h4>
+                    <ul>
+                        <li>Don’t walk through flowing water</li>
+                        <li>Don’t touch electric poles or wires</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- EARTHQUAKE -->
+            <div class="disaster-card">
+                <img src="./earthquake.jpg" alt="Earthquake disaster illustration">
+                <h3>Earthquake</h3>
+
+                <div class="dos">
+                    <h4>✔ Do’s</h4>
+                    <ul>
+                        <li>Drop, cover, and hold</li>
+                        <li>Stay away from glass and heavy objects</li>
+                        <li>Move to an open area once shaking stops</li>
+                    </ul>
+                </div>
+
+                <div class="donts">
+                    <h4>✖ Don’ts</h4>
+                    <ul>
+                        <li>Don’t use elevators</li>
+                        <li>Don’t run or panic</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CYCLONE -->
+            <div class="disaster-card">
+                <img src="./cyclone.jpg" alt="Cyclone disaster illustration">
+                <h3>Cyclone</h3>
+
+                <div class="dos">
+                    <h4>✔ Do’s</h4>
+                    <ul>
+                        <li>Stay indoors in a safe room</li>
+                        <li>Keep an emergency kit ready</li>
+                        <li>Secure doors and windows</li>
+                    </ul>
+                </div>
+
+                <div class="donts">
+                    <h4>✖ Don’ts</h4>
+                    <ul>
+                        <li>Don’t stand under trees or poles</li>
+                        <li>Don’t go near the shoreline</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <span>© 2026 Coffee Coders · RF-Only Survivor Localisation System</span>
+        <span>Built at Thapar University</span>
+    </footer>
+
+</body>
+</html>
